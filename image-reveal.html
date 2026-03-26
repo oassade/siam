@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pilote | Portal</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- GSAP -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap');
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #fdf2f0;
+  overflow: hidden;
+}
+
+/* Background */
+.body-bg {
+  background-image: url('./bg.png');
+  background-size: cover;
+  background-position: center;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Glitch header */
+.glitch-container {
+  position: relative;
+  width: 100%;
+  height: 15vw;
+  clip-path: inset(0% 100% 0% 0%);
+}
+
+.base-name,
+.glitch-layer {
+  position: absolute;
+  inset: 0;
+  background-image: url('./name.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.glitch-red {
+  filter: saturate(2) hue-rotate(-15deg);
+  opacity: 0;
+  animation: mini-glitch-1 5s infinite;
+}
+
+.glitch-cyan {
+  filter: saturate(2) hue-rotate(150deg);
+  opacity: 0;
+  animation: mini-glitch-2 6s infinite;
+}
+
+@keyframes mini-glitch-1 {
+  0%,90%,100% { opacity:0; transform:translate(0); }
+  92% { opacity:.8; transform:translate(-8px,3px); }
+  94% { opacity:.8; transform:translate(8px,-3px); }
+}
+@keyframes mini-glitch-2 {
+  0%,94%,100% { opacity:0; transform:translate(0); }
+  96% { opacity:.8; transform:translate(10px,-2px); }
+  98% { opacity:.8; transform:translate(-10px,2px); }
+}
+
+/* Carousel */
+#brand-carousel {
+  will-change: transform;
+}
+
+.carousel-item {
+  color: rgba(26,26,46,0.3);
+  transform: scale(1);
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+/* Glass input */
+.glass-input {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+</style>
+</head>
+
+<body class="text-[#1a1a2e]">
+<div class="body-bg"></div>
+
+<main class="relative z-10 min-h-screen flex flex-col">
+
+<!-- HEADER -->
+<header class="w-full pt-10 px-10 relative">
+  <div class="glitch-container" id="main-reveal">
+    <div class="base-name"></div>
+    <div class="glitch-layer glitch-red"></div>
+    <div class="glitch-layer glitch-cyan"></div>
+  </div>
+
+  <div class="absolute right-16 top-48 text-right">
+    <p class="text-[10px] font-extrabold uppercase opacity-60">By Bulls&Lions</p>
+    <p class="text-sm font-bold text-[#3a3a5e]">From vision to rollout, securely.</p>
+  </div>
+</header>
+
+<!-- CONTENT -->
+<section class="flex flex-1 items-center px-16 pb-20">
+
+  <!-- LEFT -->
+  <div class="w-1/2 flex gap-12 items-start">
+    <h3 class="text-[#ff8a7a] font-extrabold text-xl uppercase mt-2">
+      For Brand
+    </h3>
+
+    <!-- WRAPPER -->
+    <div id="carousel-wrapper" class="relative h-[460px] overflow-hidden">
+      <ul id="brand-carousel"
+          class="space-y-8 text-6xl font-black leading-tight">
+        <li class="carousel-item">Governance</li>
+        <li class="carousel-item">Launchpad</li>
+        <li class="carousel-item">Intelligence</li>
+        <li class="carousel-item">Scale up</li>
+        <li class="carousel-item">Execution</li>
+        <li class="carousel-item">Secure</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="w-1/2 flex justify-end">
+    <div class="w-full max-w-md">
+      <h2 class="text-5xl font-extrabold text-[#2a2a4e] mb-4">
+        Welcome to Pilote
+      </h2>
+
+      <p class="text-sm text-[#5a5a7e] mb-10 leading-relaxed">
+        Discover the progress of projects carried out in collaboration with
+        <span class="font-bold text-[#1a1a2e]">Bulls & Lions</span>.
+      </p>
+
+      <form class="space-y-4">
+        <input class="glass-input w-full p-5 rounded-2xl outline-none"
+               placeholder="Username" />
+        <input class="glass-input w-full p-5 rounded-2xl outline-none"
+               type="password" placeholder="Password" />
+        <button class="w-full bg-[#3a3a5e] text-white font-extrabold py-5 rounded-2xl hover:bg-[#1a1a2e] transition">
+          Enter
+        </button>
+      </form>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<!-- JS -->
+<script>
+/* Header reveal */
+gsap.to("#main-reveal", {
+  clipPath: "inset(0% 0% 0% 0%)",
+  duration: 1.8,
+  ease: "power4.inOut",
+  delay: 0.5
+});
+
+/* ===== Centered Infinite Carousel ===== */
+const carousel = document.getElementById("brand-carousel");
+const wrapper = document.getElementById("carousel-wrapper");
+
+let items = gsap.utils.toArray(".carousel-item");
+
+const ITEM_HEIGHT = 80; // must match space-y-8
+const WRAPPER_HEIGHT = wrapper.offsetHeight;
+const CENTER_OFFSET = (WRAPPER_HEIGHT / 2) - (ITEM_HEIGHT / 2);
+
+const SPEED = 0.9;
+const INTERVAL = 2600;
+
+// Clone items for infinite loop
+items.forEach(item => carousel.appendChild(item.cloneNode(true)));
+items = gsap.utils.toArray(".carousel-item");
+
+let index = 0;
+const half = items.length / 2;
+
+function updateStates() {
+  items.forEach((item, i) => {
+    const isActive = i === index + 2;
+
+    gsap.to(item, {
+      scale: isActive ? 1.2 : 1,
+      opacity: isActive ? 1 : 0.45,
+      duration: 0.8,
+      ease: "power3.out"
+    });
+  });
+}
+
+function slide() {
+  index++;
+
+  gsap.to(carousel, {
+    y: -(index * ITEM_HEIGHT) + CENTER_OFFSET,
+    duration: SPEED,
+    ease: "power3.inOut",
+    onUpdate: updateStates,
+    onComplete: () => {
+      if (index >= half) {
+        index = 0;
+        gsap.set(carousel, {
+          y: CENTER_OFFSET
+        });
+      }
+    }
+  });
+}
+
+// INIT
+gsap.set(carousel, { y: CENTER_OFFSET });
+updateStates();
+setInterval(slide, INTERVAL);
+</script>
+
+</body>
+</html>

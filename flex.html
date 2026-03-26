@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <title>Document</title>
+    <style>
+        html, body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            font-family: 'Unbounded', cursive;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .mycontainer {
+            width: 100%;
+            height: 100vh;
+            background-image: url(./bg.png);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column !important;
+            justify-content: space-between;
+            padding-bottom: 50px;
+            flex-wrap: nowrap;
+        }
+
+        .myimg {
+            width: 98vw;
+            margin: 1vw;
+        }
+
+        .firstrow {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .secondrow {
+            display: flex;
+            justify-content: end;
+        }
+
+        @font-face {
+            font-family: 'titi-bold';
+            src: url('./Fonts/TitilliumWeb-Bold.ttf');
+            font-weight: 900;
+        }
+
+        @font-face {
+            font-family: 'titi-regular';
+            src: url('./Fonts/TitilliumWeb-Regular.ttf');
+            font-weight: 400;
+        }
+
+        @font-face {
+            font-family: 'unb';
+            src: url('./Fonts/Unbounded-VariableFont_wght.ttf');
+            font-weight: 400;
+        }
+
+        @font-face {
+            font-family: 'goth';
+            src: url('./ Fonts/Gotham-Book.otf');
+            font-weight: 400;
+        }
+
+
+        .text-1 {
+            font-size: 1.7vw;
+            font-weight: 900;
+            font-family: "unb";
+            margin-right: 9px;
+            margin-top: -4px;
+            color: #413976;
+        }
+
+        .thirdrow {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5vw;
+        }
+
+        .thirdrow>div {
+            width: 44%;
+        }
+
+        .login-container {
+            color: var(--navy);
+            padding-top: 80px;
+            padding-left: 5px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            letter-spacing: 1.5px;
+            font-weight: 900;
+            font-family: "unb";
+            letter-spacing: -1.5px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            font-size: 1.3rem;
+            line-height: 1.3;
+            font-weight: 100;
+            margin-bottom: 10px;
+            max-width: 90%;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Glassmorphism Input Fields */
+        input {
+            width: 100%;
+            height: 65px;
+            background: var(--white-glass);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            padding: 0 20px;
+            font-size: 1.2rem;
+            outline: none;
+            transition: background 0.3s ease;
+
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            font-family: 'titi-regular';
+            font-weight: thin;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.133);
+        }
+
+        :root {
+            --navy: #3b3b71;
+            --peach: #ffb199;
+            --light-blue: #cbdced;
+            --white-glass: rgba(255, 255, 255, 0.084);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Button Styling */
+        button {
+            width: 150px;
+            height: 55px;
+            background-color: var(--navy);
+            color: var(--peach);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.1s ease, opacity 0.2s ease;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer text */
+        .contact-footer {
+            margin-top: 60px;
+            font-size: 1rem;
+            font-weight: 100;
+            line-height: 1.4;
+        }
+
+        strong {
+            font-weight: 900;
+            font-family: "unb";
+        }
+
+        /* Container to keep prefix and slider on the same line */
+        .hero-text {
+            display: flex;
+            align-items: center;
+            font-family: sans-serif;
+            /* Use your brand font here */
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .prefix {
+            color: #ff8a8a;
+            /* Pinkish color from your image */
+            margin-right: 15px;
+            font-family: 'unb';
+            font-size: 30px;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        /* The container needs enough height to show 3 rows */
+        .slider {
+            height: 300px;
+            padding-top: 60px;
+            overflow: hidden;
+            width: 800px !important;
+            padding-left: 50px;
+            /* 3 times your line-height (60px * 3) */
+        }
+
+        /* Default state: All items are faded and smaller */
+        .slider .slick-slide {
+            opacity: 0.3;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: scale(0.9);
+            outline: none;
+            line-height: 60px;
+            height: 60px;
+            text-align: left;
+            color: #3b3b6d;
+        }
+
+        .slick-list {
+            overflow: visible;
+        }
+
+        /* Active state: The one in the middle is bright and bold */
+        .slider .slick-center {
+            opacity: 1;
+            transform: scale(1.1);
+            /* Optional: makes the active word pop slightly */
+            color: #3b3b6d;
+            /* Dark navy from your image */
+        }
+
+        @keyframes float {
+            0% {
+                transform: translatey(0px);
+            }
+
+            50% {
+                transform: translatey(-20px);
+            }
+
+            100% {
+                transform: translatey(0px);
+            }
+        }
+
+        .floating-img:nth-child(2) {
+            animation: float 5s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        .floating-img:nth-child(3) {
+            z-index: -2;
+        }
+
+        .floating-img:nth-child(4) {}
+
+        .floating-img:nth-child(5) {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-img:nth-child(6) {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-img:nth-child(7) {}
+
+        .floating-img:nth-child(8) {}
+
+        .vertical-slider {
+            height: 300px;
+            /* Adjust to fit your 5 slides */
+            overflow: hidden;
+
+            /* The Magic: Smooth fade at top and bottom */
+            -webkit-mask-image: linear-gradient(to bottom,
+                    transparent 0%,
+                    black 20%,
+                    black 80%,
+                    transparent 100%);
+            mask-image: linear-gradient(to bottom,
+                    transparent 0%,
+                    black 20%,
+                    black 80%,
+                    transparent 100%);
+        }
+
+        /* Base style for all slides */
+        .vertical-slider .slick-slide {
+            opacity: 0.3;
+            /* The "resting" opacity */
+            transition: opacity 0.3s ease;
+            font-size: 50px;
+            line-height: 60px;
+            font-family: 'unb';
+        }
+
+        /* Highlight only the center one */
+        .vertical-slider .slick-center {
+            opacity: 1 !important;
+        }
+
+        /* Glitch header */
+        .glitch-container {
+            position: relative;
+            width: 98vw;
+            height: 18vw;
+            clip-path: inset(0% 100% 0% 0%);
+            padding-top: 1vw;
+        }
+
+        .base-name,
+        .glitch-layer {
+            position: absolute;
+            inset: 0;
+            background-image: url('./name.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .glitch-red {
+            filter: saturate(2) hue-rotate(-15deg);
+            opacity: 0;
+            animation: mini-glitch-1 2s infinite;
+        }
+
+        .glitch-cyan {
+            filter: saturate(2) hue-rotate(150deg);
+            opacity: 0;
+            animation: mini-glitch-2 3s infinite;
+        }
+
+        @keyframes mini-glitch-1 {
+
+            0%,
+            90%,
+            100% {
+                opacity: 0;
+                transform: translate(0);
+            }
+
+            92% {
+                opacity: .8;
+                transform: translate(-8px, 3px);
+            }
+
+            94% {
+                opacity: .8;
+                transform: translate(8px, -3px);
+            }
+        }
+
+        @keyframes mini-glitch-2 {
+
+            0%,
+            94%,
+            100% {
+                opacity: 0;
+                transform: translate(0);
+            }
+
+            96% {
+                opacity: .8;
+                transform: translate(10px, -2px);
+            }
+
+            98% {
+                opacity: .8;
+                transform: translate(-10px, 2px);
+            }
+        }
+
+        /* Ensure each slide is the same height as the container */
+    </style>
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+</head>
+
+<body>
+    <div class="mycontainer">
+        <div>
+            <div class="firstrow">
+                <div class="glitch-container main-reveal" id="main-reveal">
+                    <div class="base-name"></div>
+                    <div class="glitch-layer glitch-red"></div>
+                    <div class="glitch-layer glitch-cyan"></div>
+                </div>
+            </div>
+            <div class="secondrow">
+                <div>
+                    <h3 class="text-1 main-reveal animate__animated animate__bounceInRight" >From vision to rollout, securely.</h3>
+                </div>
+            </div>
+        </div>
+        <div class="thirdrow">
+            <div class="hero-text animate__animated animate__zoomIn" style="animation-delay: 300ms;">
+                <span class="prefix">FOR BRAND</span>
+                <div class="slider vertical-slider">
+                    <div>Governance</div>
+                    <div>Launchpad</div>
+                    <div>Intelligence</div>
+                    <div>Scale up</div>
+                    <div>Execution</div>
+                    <div>Secure</div>
+                </div>
+            </div>
+            <div class="login-container">
+                <h1 class="animate__animated animate__bounceInUp">Welcome to Pilote</h1>
+                <p class="description animate__animated animate__bounceInUp" style="animation-delay: 200ms;">
+                    Discover the progress of projects carried out in collaboration with the Brand Innovation Company,
+                    <br> <strong>Bulls & Lions.</strong>
+                </p>
+
+                <form class="login-form">
+                    <input class="animate__animated animate__bounceInUp" style="animation-delay: 400ms;" type="text" placeholder="Email" aria-label="Username">
+                    <input class="animate__animated animate__bounceInUp" style="animation-delay: 600ms;" type="password" placeholder="Password" aria-label="Password">
+                    <button class="animate__animated animate__bounceInUp" style="animation-delay: 800ms;" type="submit">Enter</button>
+                </form>
+
+                <footer class="contact-footer animate__animated animate__bounceInRight">
+                    If you have any questions, don't hesitate to contact our dedicated team at
+                    <strong>digital@bullsandlions.com</strong>
+                </footer>
+            </div>
+        </div>
+    </div>
+    <img class="floating-img animate__animated animate__bounceInLeft" style="position: absolute; top: 300px; left:120px; width: 150px; height: auto;"
+        src="./gif2.gif" alt="">
+    <img class="floating-img animate__animated animate__jello" style="position: absolute; top: 340px; left:60px; width: 110px; height: auto;"
+        src="./left-circle.png" alt="">
+    <img class="floating-img animate__animated animate__jello" style="position: absolute; top: 359px; left:310px; width: 45px; height: auto;"
+        src="./left-pause.png" alt="">
+    <img class="floating-img animate__animated animate__bounceInUp" style="position: absolute; top: 397px; left:639px; width: 220px; height: auto;"
+        src="./gif3.gif" alt="">
+    <img class="floating-img animate__animated animate__bounceInDown" style="position: absolute; top: 255px; left:1039px; width: 125px; height: auto;"
+        src="./gif4.gif"  alt="">
+    <img class="floating-img animate__animated animate__jello" style="position: absolute; top: 551px; left:810px; width: 45px; height: auto"
+        src="./center-play.png" alt="">
+    <img class="floating-img animate__animated animate__jello" style="position: absolute; top: 425px; right:75px; width: 100px; height: auto;"
+        src="./right-two-circles.png" alt="">
+    <script>
+        $('.slider').slick({
+            vertical: true,
+            verticalSwiping: true,
+            autoplay: true,
+            autoplaySpeed: 2000,
+            speed: 500,
+            arrows: false,
+            dots: false,
+            infinite: true,
+            slidesToShow: 5,      // Shows the words above and below
+            centerMode: true,     // Keeps the active word centered
+            centerPadding: '0px', // Removes extra spacing
+            focusOnSelect: true
+        });
+        gsap.to(".main-reveal", {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.8,
+            ease: "power4.inOut",
+            delay: 0.5
+        });
+    </script>
+</body>
+
+</html>
